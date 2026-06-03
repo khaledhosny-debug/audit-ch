@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Bab Sharqi Executive Dashboard</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+
+<script src="https://cdn.jsdelivr.net/npm/apexcharts"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+
+:root{
+--bg:#0B1220;
+--card:#111827;
+--card2:#1F2937;
+--gold:#D4AF37;
+--green:#22C55E;
+--red:#EF4444;
+--blue:#3B82F6;
+--text:#F9FAFB;
+--muted:#9CA3AF;
+}
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Cairo',sans-serif;
+}
+
+body{
+background:var(--bg);
+color:white;
+padding:30px;
+}
+
+.container{
+max-width:1600px;
+margin:auto;
+}
+
+.header{
+display:flex;
+justify-content:space-between;
+align-items:center;
+margin-bottom:30px;
+}
+
+.logo{
+font-size:32px;
+font-weight:800;
+color:var(--gold);
+}
+
+.date{
+color:var(--muted);
+}
+
+.kpis{
+display:grid;
+grid-template-columns:repeat(4,1fr);
+gap:20px;
+margin-bottom:30px;
+}
+
+.card{
+background:rgba(255,255,255,.04);
+backdrop-filter:blur(15px);
+border:1px solid rgba(255,255,255,.08);
+padding:25px;
+border-radius:20px;
+}
+
+.card h4{
+color:var(--muted);
+font-size:14px;
+margin-bottom:10px;
+}
+
+.card h2{
+font-size:36px;
+font-weight:800;
+}
+
+.green{color:var(--green);}
+.gold{color:var(--gold);}
+.blue{color:var(--blue);}
+
+.grid2{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:20px;
+margin-bottom:30px;
+}
+
+.chart-box{
+background:var(--card);
+padding:25px;
+border-radius:20px;
+}
+
+.chart-title{
+font-size:20px;
+font-weight:700;
+margin-bottom:20px;
+}
+
+.table-box{
+background:var(--card);
+padding:25px;
+border-radius:20px;
+margin-top:30px;
+}
+
+table{
+width:100%;
+border-collapse:collapse;
+}
+
+th,td{
+padding:16px;
+text-align:center;
+border-bottom:1px solid rgba(255,255,255,.08);
+}
+
+th{
+background:var(--card2);
+}
+
+.winner{
+color:var(--green);
+font-weight:700;
+}
+
+.insights{
+margin-top:30px;
+display:grid;
+grid-template-columns:repeat(2,1fr);
+gap:20px;
+}
+
+.insight{
+background:var(--card);
+padding:25px;
+border-radius:20px;
+}
+
+.insight h3{
+margin-bottom:15px;
+color:var(--gold);
+}
+
+ul li{
+margin-bottom:10px;
+line-height:1.8;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="header">
+<div>
+<div class="logo">Bab Sharqi Dashboard</div>
+<div class="date">10 مايو - 31 مايو</div>
+</div>
+</div>
+
+<div class="kpis">
+
+<div class="card">
+<h4>Meta ROAS</h4>
+<h2 class="blue">0.73</h2>
+</div>
+
+<div class="card">
+<h4>Snapchat ROAS</h4>
+<h2 class="gold">5.03</h2>
+</div>
+
+<div class="card">
+<h4>Meta Purchases</h4>
+<h2>7</h2>
+</div>
+
+<div class="card">
+<h4>Snap Purchases</h4>
+<h2 class="green">364</h2>
+</div>
+
+</div>
+
+<div class="grid2">
+
+<div class="chart-box">
+<div class="chart-title">ROAS Comparison</div>
+<div id="roasChart"></div>
+</div>
+
+<div class="chart-box">
+<div class="chart-title">Revenue Comparison</div>
+<div id="revenueChart"></div>
+</div>
+
+</div>
+
+<div class="grid2">
+
+<div class="chart-box">
+<div class="chart-title">Meta Funnel</div>
+<div id="metaFunnel"></div>
+</div>
+
+<div class="chart-box">
+<div class="chart-title">Snapchat Funnel</div>
+<div id="snapFunnel"></div>
+</div>
+
+</div>
+
+<div class="table-box">
+
+<h2 style="margin-bottom:20px">
+Performance Comparison
+</h2>
+
+<table>
+
+<tr>
+<th>Metric</th>
+<th>Meta</th>
+<th>Snapchat</th>
+<th>Winner</th>
+</tr>
+
+<tr>
+<td>ROAS</td>
+<td>0.73</td>
+<td>5.03</td>
+<td class="winner">Snapchat</td>
+</tr>
+
+<tr>
+<td>Revenue</td>
+<td>1,356</td>
+<td>23,359</td>
+<td class="winner">Snapchat</td>
+</tr>
+
+<tr>
+<td>Purchases</td>
+<td>7</td>
+<td>364</td>
+<td class="winner">Snapchat</td>
+</tr>
+
+<tr>
+<td>VC → ATC</td>
+<td>10.98%</td>
+<td>8.29%</td>
+<td class="winner">Meta</td>
+</tr>
+
+<tr>
+<td>Checkout → Payment</td>
+<td>42.6%</td>
+<td>55.8%</td>
+<td class="winner">Snapchat</td>
+</tr>
+
+<tr>
+<td>Payment → Purchase</td>
+<td>24.1%</td>
+<td>18.8%</td>
+<td class="winner">Meta</td>
+</tr>
+
+</table>
+
+</div>
+
+<div class="insights">
+
+<div class="insight">
+
+<h3>Executive Insights</h3>
+
+<ul>
+<li>Snapchat حقق ROAS أعلى بـ 589%</li>
+<li>سناب مسؤول عن أغلب المبيعات</li>
+<li>ميتا يحقق Intent أعلى قبل الشراء</li>
+<li>أكبر تسريب داخل Checkout</li>
+<li>يوجد Tracking Inconsistency في بعض الأحداث</li>
+</ul>
+
+</div>
+
+<div class="insight">
+
+<h3>Recommendations</h3>
+
+<ul>
+<li>70% من الميزانية إلى Snapchat</li>
+<li>30% إلى Meta Retargeting</li>
+<li>تحسين Checkout UX</li>
+<li>إضافة وسائل دفع أكثر</li>
+<li>بناء Audience للـ Add To Cart و Checkout</li>
+</ul>
+
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+new ApexCharts(document.querySelector("#roasChart"), {
+chart:{type:'bar',height:350},
+theme:{mode:'dark'},
+series:[{
+name:'ROAS',
+data:[0.73,5.03]
+}],
+xaxis:{
+categories:['Meta','Snapchat']
+}
+}).render();
+
+new ApexCharts(document.querySelector("#revenueChart"), {
+chart:{type:'bar',height:350},
+theme:{mode:'dark'},
+series:[{
+name:'Revenue',
+data:[1356,23359]
+}],
+xaxis:{
+categories:['Meta','Snapchat']
+}
+}).render();
+
+new ApexCharts(document.querySelector("#metaFunnel"), {
+chart:{type:'bar',height:400},
+theme:{mode:'dark'},
+series:[{
+data:[511,63,68,29,7]
+}],
+xaxis:{
+categories:[
+'Clicks',
+'ATC',
+'Checkout',
+'Payment',
+'Purchase'
+]
+}
+}).render();
+
+new ApexCharts(document.querySelector("#snapFunnel"), {
+chart:{type:'bar',height:400},
+theme:{mode:'dark'},
+series:[{
+data:[23250,2911,3475,1941,364]
+}],
+xaxis:{
+categories:[
+'Swipes',
+'ATC',
+'Checkout',
+'Payment',
+'Purchase'
+]
+}
+}).render();
+
+</script>
+
+</body>
+</html>
